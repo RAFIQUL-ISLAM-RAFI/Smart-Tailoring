@@ -1,0 +1,25 @@
+const EmployeesPage = createCrudPage({
+  key: 'employees',
+  eyebrow: '07 · Team',
+  title: 'Employees',
+  subtitle: 'Tailors, cutters, designers and the rest of the crew',
+  singular: 'Employee',
+  idField: 'employee_id',
+  searchPlaceholder: 'Search by name or specialization…',
+  searchKeys: ['name', 'specialization', 'phone'],
+  rowLabel: (r) => r ? r.name : '',
+  api: Api.employees,
+  columns: [
+    { key: 'employee_id', label: 'ID', render: (r) => `<span class="cell-mono">#${r.employee_id}</span>` },
+    { key: 'name', label: 'Name', render: (r) => `<strong>${Utils.escapeHtml(r.name)}</strong>` },
+    { key: 'specialization', label: 'Role', render: (r) => `<span class="badge badge-brass">${Utils.escapeHtml(r.specialization || '—')}</span>` },
+    { key: 'phone', label: 'Phone' },
+    { key: 'salary', label: 'Salary', render: (r) => `<span class="cell-mono">${Utils.formatCurrency(r.salary)}</span>` },
+  ],
+  formFields: [
+    { name: 'name', label: 'Full name', required: true, full: true },
+    { name: 'specialization', label: 'Specialization', required: true },
+    { name: 'phone', label: 'Phone number', required: true },
+    { name: 'salary', label: 'Monthly salary', type: 'number', required: true },
+  ],
+});
